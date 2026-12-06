@@ -1,0 +1,107 @@
+Task 1 test: the MRI-to-robot transform F_rob<-MRI
+==================================================
+
+Marker frame in F_rob, from the robot design (the same in every case)
+  on paper: i = normalize(M2 - M1) = (0,1,0), i x (M3 - M1) = (0,1,0) x (0,50,80) = (80,0,0),
+            so k = (1,0,0), j = k x i = (0,0,1), O = (0,-23.333,-73.333).
+  marker frame in F_rob: origin O                predicted [0, -23.3333, -73.3333]    computed [0, -23.3333, -73.3333]    difference 0.0e+00 mm  (tol 1e-09)  PASS
+  marker frame in F_rob: i, j, k (columns)       difference 0.0e+00     (tol 1e-09)  PASS
+      predicted [[0, 0, 1], [1, 0, 0], [0, 1, 0]]
+      computed  [[0, 0, 1], [1, 0, 0], [0, 1, 0]]
+
+Case 1: pure translation by v = (10, 20, 30)
+  on paper: Every point moves by v: M1 = (10,-40,-70), M2 = (10,20,-70), M3 = (10,10,10).
+  on paper: Marker frame in MRI: i, j, k as in F_rob, O = (0,-23.333,-73.333) + v = (10,-3.333,-43.333).
+  on paper: F_rob<-MRI = [I | -v], and p_MRI = p_rob + v = (10,-35,85).
+  markers on paper vs F_MRI<-rob M_rob           difference 0.0e+00 mm  (tol 1e-09)  PASS
+      predicted [[10, -40, -70], [10, 20, -70], [10, 10, 10]]
+      computed  [[10, -40, -70], [10, 20, -70], [10, 10, 10]]
+  marker frame in MRI: origin O                  predicted [10, -3.33333, -43.3333]   computed [10, -3.33333, -43.3333]   difference 0.0e+00 mm  (tol 1e-09)  PASS
+  marker frame in MRI: i                         predicted [0, 1, 0]                  computed [0, 1, 0]                  difference 0.0e+00     (tol 1e-09)  PASS
+  marker frame in MRI: j                         predicted [0, 0, 1]                  computed [0, 0, 1]                  difference 0.0e+00     (tol 1e-09)  PASS
+  marker frame in MRI: k                         predicted [1, 0, 0]                  computed [1, 0, 0]                  difference 0.0e+00     (tol 1e-09)  PASS
+  F_rob<-MRI (4x4)                               difference 7.1e-15     (tol 1e-09)  PASS
+      predicted [[1, 0, 0, -10], [0, 1, 0, -20], [0, 0, 1, -30], [0, 0, 0, 1]]
+      computed  [[1, 0, 0, -10], [0, 1, 0, -20], [0, 0, 1, -30], [0, 0, 0, 1]]
+  F_rob<-MRI vs (F_MRI<-rob)^-1                  difference 7.1e-15     (tol 1e-09)  PASS
+      predicted [[1, 0, 0, -10], [0, 1, 0, -20], [0, 0, 1, -30], [0, 0, 0, 1]]
+      computed  [[1, 0, 0, -10], [0, 1, 0, -20], [0, 0, 1, -30], [0, 0, 0, 1]]
+  F_rob<-MRI is rigid                            PASS
+  M1, M2, M3 mapped back to F_rob (max error)    predicted 0                          computed 0                          difference 7.1e-15 mm  (tol 1e-09)  PASS
+  target p_MRI mapped to p_rob                   predicted [0, -55, 55]               computed [0, -55, 55]               difference 7.1e-15 mm  (tol 1e-09)  PASS
+
+Case 2: pure rotation, 90 deg about z: (x, y, z) -> (-y, x, z)
+  on paper: M1 = (60,0,-100), M2 = (0,0,-100), M3 = (10,0,-20).
+  on paper: Marker frame in MRI: i = (-1,0,0), j = (0,0,1), k = (0,1,0), O = (23.333,0,-73.333).
+  on paper: F_rob<-MRI = [Rz(90)^T | 0] = [Rz(-90) | 0], and p_MRI = (55,0,55).
+  markers on paper vs F_MRI<-rob M_rob           difference 3.7e-15 mm  (tol 1e-09)  PASS
+      predicted [[60, 0, -100], [0, 0, -100], [10, 0, -20]]
+      computed  [[60, 0, -100], [0, 0, -100], [10, 0, -20]]
+  marker frame in MRI: origin O                  predicted [23.3333, 0, -73.3333]     computed [23.3333, 0, -73.3333]     difference 0.0e+00 mm  (tol 1e-09)  PASS
+  marker frame in MRI: i                         predicted [-1, 0, 0]                 computed [-1, 0, 0]                 difference 0.0e+00     (tol 1e-09)  PASS
+  marker frame in MRI: j                         predicted [0, 0, 1]                  computed [0, 0, 1]                  difference 0.0e+00     (tol 1e-09)  PASS
+  marker frame in MRI: k                         predicted [0, 1, 0]                  computed [0, 1, 0]                  difference 0.0e+00     (tol 1e-09)  PASS
+  F_rob<-MRI (4x4)                               difference 0.0e+00     (tol 1e-09)  PASS
+      predicted [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+      computed  [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+  F_rob<-MRI vs (F_MRI<-rob)^-1                  difference 6.1e-17     (tol 1e-09)  PASS
+      predicted [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+      computed  [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+  F_rob<-MRI is rigid                            PASS
+  M1, M2, M3 mapped back to F_rob (max error)    predicted 0                          computed 0                          difference 0.0e+00 mm  (tol 1e-09)  PASS
+  target p_MRI mapped to p_rob                   predicted [0, -55, 55]               computed [0, -55, 55]               difference 0.0e+00 mm  (tol 1e-09)  PASS
+
+Case 3: 90 deg about x, then 90 deg about z, then translation by v = (10, 20, 30)
+  on paper: The two turns give (x, y, z) -> (z, x, y), so M1 = (-90,20,-30), M2 = (-90,20,30), M3 = (-10,20,20).
+  on paper: Marker frame in MRI: i = (0,0,1), j = (1,0,0), k = (0,1,0), O = (-63.333,20,6.667).
+  on paper: R = [[0,0,1],[1,0,0],[0,1,0]], F_rob<-MRI = [R^T | -R^T v] with -R^T v = (-20,-30,-10).
+  on paper: p_MRI = (55,0,-55) + v = (65,20,-25).
+  markers on paper vs F_MRI<-rob M_rob           difference 7.1e-15 mm  (tol 1e-09)  PASS
+      predicted [[-90, 20, -30], [-90, 20, 30], [-10, 20, 20]]
+      computed  [[-90, 20, -30], [-90, 20, 30], [-10, 20, 20]]
+  marker frame in MRI: origin O                  predicted [-63.3333, 20, 6.66667]    computed [-63.3333, 20, 6.66667]    difference 0.0e+00 mm  (tol 1e-09)  PASS
+  marker frame in MRI: i                         predicted [0, 0, 1]                  computed [0, 0, 1]                  difference 0.0e+00     (tol 1e-09)  PASS
+  marker frame in MRI: j                         predicted [1, 0, 0]                  computed [1, 0, 0]                  difference 0.0e+00     (tol 1e-09)  PASS
+  marker frame in MRI: k                         predicted [0, 1, 0]                  computed [0, 1, 0]                  difference 0.0e+00     (tol 1e-09)  PASS
+  F_rob<-MRI (4x4)                               difference 7.1e-15     (tol 1e-09)  PASS
+      predicted [[0, 1, 0, -20], [0, 0, 1, -30], [1, 0, 0, -10], [0, 0, 0, 1]]
+      computed  [[0, 1, 0, -20], [0, 0, 1, -30], [1, 0, 0, -10], [0, 0, 0, 1]]
+  F_rob<-MRI vs (F_MRI<-rob)^-1                  difference 7.1e-15     (tol 1e-09)  PASS
+      predicted [[0, 1, 0, -20], [0, 0, 1, -30], [1, 0, 0, -10], [0, 0, 0, 1]]
+      computed  [[0, 1, 0, -20], [0, 0, 1, -30], [1, 0, 0, -10], [0, 0, 0, 1]]
+  F_rob<-MRI is rigid                            PASS
+  M1, M2, M3 mapped back to F_rob (max error)    predicted 0                          computed 0                          difference 7.1e-15 mm  (tol 1e-09)  PASS
+  target p_MRI mapped to p_rob                   predicted [0, -55, 55]               computed [0, -55, 55]               difference 7.1e-15 mm  (tol 1e-09)  PASS
+
+Case 4: 30 deg about x: (x, y, z) -> (x, y cos30 - z sin30, y sin30 + z cos30)
+  on paper: cos30 = sqrt(3)/2 = 0.866, sin30 = 1/2.
+  on paper: M1 = (0, 50 - 30 sqrt(3), -30 - 50 sqrt(3)) = (0,-1.962,-116.603), M2 = (0,50,-50 sqrt(3)) = (0,50,-86.603),
+  on paper: M3 = (0, 10 - 5 sqrt(3), -5 - 10 sqrt(3)) = (0,1.340,-22.321).
+  on paper: Marker frame in MRI: i = (0,0.866,0.5), j = (0,-0.5,0.866), k = (1,0,0), O = (0,16.459,-75.175).
+  on paper: F_rob<-MRI = [Rx(-30) | 0], and p_MRI = (0, -27.5 sqrt(3) - 27.5, 27.5 sqrt(3) - 27.5) = (0,-75.131,20.131).
+  markers on paper vs F_MRI<-rob M_rob           difference 1.4e-14 mm  (tol 1e-09)  PASS
+      predicted [[0, -1.96152, -116.603], [0, 50, -86.6025], [0, 1.33975, -22.3205]]
+      computed  [[0, -1.96152, -116.603], [0, 50, -86.6025], [0, 1.33975, -22.3205]]
+  marker frame in MRI: origin O                  predicted [0, 16.4594, -75.1752]     computed [0, 16.4594, -75.1752]     difference 0.0e+00 mm  (tol 1e-09)  PASS
+  marker frame in MRI: i                         predicted [0, 0.866025, 0.5]         computed [0, 0.866025, 0.5]         difference 1.1e-16     (tol 1e-09)  PASS
+  marker frame in MRI: j                         predicted [0, -0.5, 0.866025]        computed [0, -0.5, 0.866025]        difference 1.1e-16     (tol 1e-09)  PASS
+  marker frame in MRI: k                         predicted [1, 0, 0]                  computed [1, 0, 0]                  difference 0.0e+00     (tol 1e-09)  PASS
+  F_rob<-MRI (4x4)                               difference 1.4e-14     (tol 1e-09)  PASS
+      predicted [[1, 0, 0, 0], [0, 0.866025, 0.5, 0], [0, -0.5, 0.866025, 0], [0, 0, 0, 1]]
+      computed  [[1, 0, 0, 0], [0, 0.866025, 0.5, 0], [0, -0.5, 0.866025, 0], [0, 0, 0, 1]]
+  F_rob<-MRI vs (F_MRI<-rob)^-1                  difference 1.4e-14     (tol 1e-09)  PASS
+      predicted [[1, 0, 0, 0], [0, 0.866025, 0.5, 0], [0, -0.5, 0.866025, 0], [0, 0, 0, 1]]
+      computed  [[1, 0, 0, 0], [0, 0.866025, 0.5, 0], [0, -0.5, 0.866025, 0], [0, 0, 0, 1]]
+  F_rob<-MRI is rigid                            PASS
+  M1, M2, M3 mapped back to F_rob (max error)    predicted 0                          computed 0                          difference 1.6e-14 mm  (tol 1e-09)  PASS
+  target p_MRI mapped to p_rob                   predicted [0, -55, 55]               computed [0, -55, 55]               difference 2.1e-14 mm  (tol 1e-09)  PASS
+
+Summary: F_rob<-MRI computed from the markers, and the target mapped back (expected p_rob = (0,-55,55))
+  case     rotation part (rows)                                 translation (mm)   p_MRI (mm)                 p_rob computed (mm)
+  Case 1   [[1, 0, 0], [0, 1, 0], [0, 0, 1]]                    [-10, -20, -30]    [10, -35, 85]              [0, -55, 55]
+  Case 2   [[0, 1, 0], [-1, 0, 0], [0, 0, 1]]                   [0, 0, 0]          [55, 0, 55]                [0, -55, 55]
+  Case 3   [[0, 1, 0], [0, 0, 1], [1, 0, 0]]                    [-20, -30, -10]    [65, 20, -25]              [0, -55, 55]
+  Case 4   [[1, 0, 0], [0, 0.866025, 0.5], [0, -0.5, 0.866025]] [0, 0, 0]          [0, -75.1314, 20.1314]     [0, -55, 55]
+
+Number of checks: 42
+Number of failed checks: 0  ->  ALL CHECKS PASSED

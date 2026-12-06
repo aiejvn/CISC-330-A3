@@ -1,0 +1,27 @@
+Task 4 test: maximum targeting error maxTRE
+===========================================
+
+Case 1: the assignment, ablation 12.0 mm and lesion 6.0 mm in diameter
+  on paper: radii 6.0 and 3.0 mm, maxTRE = 6.0 - 3.0 = 3.0 mm.
+  maxTRE                                         predicted 3                          computed 3                          difference 0.0e+00 mm  (tol 1e-12)  PASS
+
+Case 2: lesion as large as the ablation, both 12.0 mm
+  on paper: maxTRE = 6.0 - 6.0 = 0, so only a perfect hit ablates the whole lesion.
+  maxTRE                                         predicted 0                          computed 0                          difference 0.0e+00 mm  (tol 1e-12)  PASS
+
+Case 3: ablation 10.0 mm, lesion 4.0 mm
+  on paper: maxTRE = 5.0 - 2.0 = 3.0 mm, the same margin as Case 1 because both diameters shrank by 2 mm.
+  maxTRE                                         predicted 3                          computed 3                          difference 0.0e+00 mm  (tol 1e-12)  PASS
+
+A lesion larger than the ablation, 14.0 mm in a 12.0 mm ablation
+  raises ValueError                              PASS  | it needs several overlapping ablations
+
+Case 1 by sampling: 20,000 lesion surface points, 50 directions (seed 330)
+  on paper: at TRE = 3.0 mm the farthest lesion point is 3.0 + 3.0 = 6.0 mm from the tip, on the ablation
+            surface. At TRE = 3.1 mm it is 6.1 mm away, outside the ablation.
+  TRE = maxTRE: all lesion points inside         PASS  | farthest lesion point 6.0000 mm from the tip
+  TRE = maxTRE: farthest lesion point            predicted 6                          computed 5.99999                    difference 6.2e-06 mm  (tol 1e-02)  PASS  | reaches the ablation surface
+  TRE = maxTRE + 0.1 mm: some points outside     PASS  | in all 50 directions, farthest point at least 6.0994 mm
+
+Number of checks: 7
+Number of failed checks: 0  ->  ALL CHECKS PASSED

@@ -1,0 +1,62 @@
+Task 3 test: forward and inverse kinematics
+===========================================
+
+Case A: pure translation (rotation 0)
+  on paper: Target p = (0,-55,75). x = 0 and y < 0, so the needle stays in the yz plane: theta = atan2(0, 55) = 0.
+  on paper: r = 55, d = r / sin 45 = 55 sqrt(2) = 77.782, t = z - r / tan 45 = 75 - 55 = 20.
+  on paper: Forward: (d sin45 sin0, -d sin45 cos0, t + d cos45) = (0, -55, 20 + 55) = (0,-55,75).
+  inverse: translation t                         predicted 20                         computed 20                         difference 7.1e-15 mm  (tol 1e-09)  PASS
+  inverse: rotation theta                        predicted 0                          computed 0                          difference 0.0e+00 deg (tol 1e-09)  PASS
+  inverse: insertion d                           predicted 77.7817                    computed 77.7817                    difference 0.0e+00 mm  (tol 1e-09)  PASS
+  forward of the paper settings vs target        predicted [0, -55, 75]               computed [0, -55, 75]               difference 0.0e+00 mm  (tol 1e-09)  PASS
+  |fwd(inv(p)) - p|, p = the target              predicted 0                          computed 0                          difference 0.0e+00 mm  (tol 1e-09)  PASS
+  needle angle to the z axis                     predicted 45                         computed 45                         difference 0.0e+00 deg (tol 1e-09)  PASS
+  target inside the prostate sphere              PASS  | 20.00 mm from the center
+  joint settings inside the Task 2 ranges        PASS
+
+Case B: pure rotation (translation 0)
+  on paper: Target p = (14,-48,50). r = sqrt(14^2 + 48^2) = 50 (a 7-24-25 triangle), theta = atan2(14, 48) = 16.260 deg.
+  on paper: d = 50 sqrt(2) = 70.711, t = 50 - 50 = 0.
+  on paper: Forward: d sin45 = 50, so (50 * 7/25, -50 * 24/25, 0 + 50) = (14,-48,50).
+  inverse: translation t                         predicted 0                          computed 0                          difference 7.1e-15 mm  (tol 1e-09)  PASS
+  inverse: rotation theta                        predicted 16.2602                    computed 16.2602                    difference 0.0e+00 deg (tol 1e-09)  PASS
+  inverse: insertion d                           predicted 70.7107                    computed 70.7107                    difference 0.0e+00 mm  (tol 1e-09)  PASS
+  forward of the paper settings vs target        predicted [14, -48, 50]              computed [14, -48, 50]              difference 7.1e-15 mm  (tol 1e-09)  PASS
+  |fwd(inv(p)) - p|, p = the target              predicted 0                          computed 0                          difference 1.8e-15 mm  (tol 1e-09)  PASS
+  needle angle to the z axis                     predicted 45                         computed 45                         difference 0.0e+00 deg (tol 1e-09)  PASS
+  target inside the prostate sphere              PASS  | 16.43 mm from the center
+  joint settings inside the Task 2 ranges        PASS
+
+Case C: translation and rotation
+  on paper: Target p = (-14,-48,40). r = 50, theta = atan2(-14, 48) = -16.260 deg (turned toward -x).
+  on paper: d = 50 sqrt(2) = 70.711, t = 40 - 50 = -10.
+  on paper: Forward: (50 * (-7/25), -50 * 24/25, -10 + 50) = (-14,-48,40).
+  inverse: translation t                         predicted -10                        computed -10                        difference 7.1e-15 mm  (tol 1e-09)  PASS
+  inverse: rotation theta                        predicted -16.2602                   computed -16.2602                   difference 0.0e+00 deg (tol 1e-09)  PASS
+  inverse: insertion d                           predicted 70.7107                    computed 70.7107                    difference 0.0e+00 mm  (tol 1e-09)  PASS
+  forward of the paper settings vs target        predicted [-14, -48, 40]             computed [-14, -48, 40]             difference 7.1e-15 mm  (tol 1e-09)  PASS
+  |fwd(inv(p)) - p|, p = the target              predicted 0                          computed 0                          difference 1.8e-15 mm  (tol 1e-09)  PASS
+  needle angle to the z axis                     predicted 45                         computed 45                         difference 0.0e+00 deg (tol 1e-09)  PASS
+  target inside the prostate sphere              PASS  | 21.68 mm from the center
+  joint settings inside the Task 2 ranges        PASS
+
+Markers after translating by t = 20 mm and rotating by theta = 90 deg
+  on paper: Rz(90) turns (x, y, z) into (-y, x, z), then z grows by 20:
+            M1 (0,-60,-100) -> (60,0,-80), M2 (0,0,-100) -> (0,0,-80), M3 (0,-10,-20) -> (10,0,0).
+  M1, M2, M3 after the move                      difference 3.7e-15 mm  (tol 1e-09)  PASS
+      predicted [[60, 0, -80], [0, 0, -80], [10, 0, 0]]
+      computed  [[60, 0, -80], [0, 0, -80], [10, 0, 0]]
+
+Round trips, 1,000 random cases each (seed 330)
+  targets in the prostate: max |fwd(inv(p)) - p| predicted 0                          computed 0                          difference 1.5e-14 mm  (tol 1e-09)  PASS
+  joints in the ranges: max |inv(fwd(q)) - q|    predicted 0                          computed 0                          difference 2.8e-14     (tol 1e-09)  PASS  | largest error over t (mm), theta (deg) and d (mm)
+  target on the z axis raises ValueError         PASS  | the rotation is not defined there
+
+Summary: inverse kinematics of the three test targets
+  case     target p_rob (mm)  t (mm)    theta (deg)  d (mm)    |fwd(inv(p)) - p| (mm)
+  Case A   [0, -55, 75]       20        0            77.7817   0.0e+00
+  Case B   [14, -48, 50]      0         16.2602      70.7107   1.8e-15
+  Case C   [-14, -48, 40]     -10       -16.2602     70.7107   1.8e-15
+
+Number of checks: 28
+Number of failed checks: 0  ->  ALL CHECKS PASSED

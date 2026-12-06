@@ -1,0 +1,5 @@
+# folders with DO_NOT_COMMIT in their name hold local files that stay out of git
+*DO_NOT_COMMIT*/**
+.venv/**
+__pycache__/
+.DS_Store

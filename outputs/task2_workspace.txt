@@ -1,0 +1,12 @@
+Task 2: required range of each joint to reach the largest expected prostate
+
+Setup: prostate sphere R = 30.0 mm, rectal wall 10.0 mm, probe Dia = 30.0 mm, needle angle alpha = 45 deg.
+The prostate center is Dia/2 + wall + R = 55.0 mm below the robot axis, at (0, -55, 55) mm in F_rob.
+
+  joint                  from        to     range   reached at the prostate surface points (mm, F_rob)
+  translation (mm)    -42.426    42.426    84.853   (0, -76.213, 33.787) and (0, -33.787, 76.213)
+  rotation (deg)      -33.056    33.056    66.111   (-25.144, -38.636, 55) and (25.144, -38.636, 55)
+  insertion (mm)       35.355   120.208    84.853   (0, -25, 55) and (0, -85, 55)
+
+The rotation range does not depend on alpha. The translation range is centered on 0 because the home
+needle line passes through the prostate center.
