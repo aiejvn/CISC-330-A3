@@ -29,6 +29,11 @@ PROSTATE_CENTER_ROB_mm = np.array([0.0, -PROSTATE_CENTER_DISTANCE_mm,
 ABLATION_DIA_mm = 12.0                              # sphere vaporized around the needle tip
 LESION_DIA_mm = 6.0                                 # lesion to ablate with one needle placement
 
-RANDOM_SEED = 330                                   # for all random sampling in the tests
+# ---- Needle calibration (Task 5) -------------------------------------------------------------
+NEEDLE_SPIN_PITCH_mm = 5.0                          # the needle turns 360 deg per 5.0 mm of insertion
+DEFLECTION_COEFF_per_mm = 0.001                     # simulated bend: deflection = 0.001 * depth^2 (mm)
+CALIBRATION_DEPTHS_mm = np.array([4.0, 8.0, 12.0])  # insertion depths where M4 is observed
+
+RANDOM_SEED = 330                                  # for all random sampling in the tests
 
 OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs")

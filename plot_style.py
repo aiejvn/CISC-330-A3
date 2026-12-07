@@ -29,7 +29,9 @@ PROBE_COLOR = "#b8b8b8"
 # Task 4: the ablation sphere orange, the lesion dark red.
 ABLATION_COLOR = "#ea801c"
 LESION_COLOR = "#a00000"
-GUIDE_COLOR = "#999999"                         # helper lines such as the robot axis
+# Task 5: the tip marker M4 (measured and recovered values) purple.
+TIP_MARKER_COLOR = "#7b3294"
+GUIDE_COLOR = "#999999"                        # helper lines such as the robot axis
 TEXT_COLOR = "black"                            # labels and numbers
 
 # Font sizes for figures about 9 inches wide, which the report scales down to its text width.

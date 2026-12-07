@@ -1,7 +1,7 @@
 # CISC/CMPE 330 Assignment 3: MRI-guided Robotic Focal Laser Ablation of Prostate Cancer
 
 Code for Task 1 (MRI-to-robot transform), Task 2 (workspace), Task 3 (forward and inverse
-kinematics) and Task 4 (maximum targeting error).
+kinematics), Task 4 (maximum targeting error) and Task 5 (needle calibration).
 
 ## Running the code
 
@@ -20,10 +20,12 @@ python3 -B tests/test_task1_registration.py
 python3 -B tests/test_task2_workspace.py
 python3 -B tests/test_task3_kinematics.py
 python3 -B tests/test_task4_max_error.py
+python3 -B tests/test_task5_needle_calibration.py
 python3 -B run_task1_transform.py
 python3 -B run_task2_workspace.py
 python3 -B run_task3_kinematics.py
 python3 -B run_task4_max_error.py
+python3 -B run_task5_needle_calibration.py
 ```
 
 On Windows, use `python` instead of `python3` and run the scripts one at a time. `-B` stops
@@ -36,18 +38,19 @@ printouts and figures are saved in `outputs/`.
 
 | File | Contents |
 |---|---|
-| `config.py` | shared constants: markers, needle angle, probe, rectal wall, prostate, ablation and lesion sizes, random seed |
+| `config.py` | shared constants: markers, needle angle, probe, rectal wall, prostate, ablation and lesion sizes, needle spin and bend, calibration depths, random seed |
 | `geometry.py` | vectors, rotations and 4x4 transformations |
 | `frames.py` | the marker frame F_mar built from M1, M2, M3 |
 | `registration.py` | Task 1: `mri_to_robot_transform` |
 | `workspace.py` | Task 2: `joint_ranges` and `range_end_points` |
 | `kinematics.py` | Task 3: `forward_kinematics`, `inverse_kinematics`, `end_effector_pose` |
 | `max_targeting_error.py` | Task 4: `max_targeting_error_mm` |
+| `needle_calibration.py` | Task 5: `simulate_observations` and `calibrate_needle` (solves p_k . m = t_k for the central direction m) |
 | `plot_style.py` | colors and settings shared by all figures |
-| `run_task1_transform.py` to `run_task4_max_error.py` | make the figures of Tasks 1 to 4 (Task 2 also saves its table of ranges) |
+| `run_task1_transform.py` to `run_task5_needle_calibration.py` | make the figures of Tasks 1 to 5 (Task 2 also saves its table of ranges) |
 | `tests/checks.py` | the PASS/FAIL helper used by all tests |
 | `tests/test_utilities.py` | tests of `geometry.py` and `frames.py` |
-| `tests/test_task1_registration.py` to `tests/test_task4_max_error.py` | tests of Tasks 1 to 4, with the cases worked out on paper |
+| `tests/test_task1_registration.py` to `tests/test_task5_needle_calibration.py` | tests of Tasks 1 to 5, with the cases worked out on paper |
 | `run_tests.sh` | runs all tests and figures |
 
 ## Conventions
@@ -85,6 +88,6 @@ argument (45 deg by default). `inverse_kinematics` also accepts many targets at 
 
 `outputs/` holds the test printouts (`test_*.txt`), the Task 2 ranges (`task2_workspace.txt`)
 and the figures (`task1_frames.png`, `task2_workspace.png`, `task3_test_needles.png`,
-`task4_max_error.png`).
+`task4_max_error.png`, `task5_needle_calibration.png`).
 
 AI use: written with help from Claude (Anthropic), Nov 2026; reviewed and tested by the group.

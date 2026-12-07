@@ -1,0 +1,33 @@
+Task 5 test: needle calibration from the tip marker M4
+======================================================
+Depths [ 4.  8. 12.] mm, spin 5.0 mm per turn, bend 0.001 * depth^2, no noise.
+
+Case 1: the assignment, robot at home, F_rob = F_MRI, 45 deg needle
+  on paper: m = (0, -sin 45, cos 45) = (0, -0.707107, 0.707107); deflections 0.001 t^2 = 0.016, 0.064, 0.144 mm.
+  central direction m                            predicted [0, -0.707107, 0.707107]   computed [0, -0.707107, 0.707107]   difference 7.5e-14     (tol 1e-09)  PASS
+  |m| (not imposed)                              predicted 1                          computed 1                          difference 5.6e-16     (tol 1e-09)  PASS
+  angle between m and robot z                    predicted 45                         computed 45                         difference 1.8e-12 deg (tol 1e-09)  PASS
+  deflections                                    predicted [0.016, 0.064, 0.144]      computed [0.016, 0.064, 0.144]      difference 6.3e-13 mm  (tol 1e-09)  PASS
+  fitted k in k * depth^power                    predicted 0.001                      computed 0.001                      difference 9.1e-16     (tol 1e-09)  PASS
+  fitted power                                   predicted 2                          computed 2                          difference 3.0e-12     (tol 1e-09)  PASS
+
+Case 2: a 30 deg needle, robot at home
+  on paper: m = (0, -sin 30, cos 30) = (0, -0.5, 0.866025); same deflections, since the bend does not depend on the angle.
+  central direction m                            predicted [0, -0.5, 0.866025]        computed [0, -0.5, 0.866025]        difference 2.9e-14     (tol 1e-09)  PASS
+  |m| (not imposed)                              predicted 1                          computed 1                          difference 2.2e-16     (tol 1e-09)  PASS
+  angle between m and robot z                    predicted 30                         computed 30                         difference 9.2e-14 deg (tol 1e-09)  PASS
+  deflections                                    predicted [0.016, 0.064, 0.144]      computed [0.016, 0.064, 0.144]      difference 2.9e-13 mm  (tol 1e-09)  PASS
+  fitted k in k * depth^power                    predicted 0.001                      computed 0.001                      difference 8.5e-15     (tol 1e-09)  PASS
+  fitted power                                   predicted 2                          computed 2                          difference 4.6e-12     (tol 1e-09)  PASS
+
+Case 3: 45 deg needle, robot tilted +30 deg about the scanner's x axis
+  on paper: M1-M3 give F_rob<-MRI, so the tips are measured in F_rob and m is the same as in Case 1.
+  central direction m                            predicted [0, -0.707107, 0.707107]   computed [0, -0.707107, 0.707107]   difference 3.6e-13     (tol 1e-09)  PASS
+  |m| (not imposed)                              predicted 1                          computed 1                          difference 4.8e-15     (tol 1e-09)  PASS
+  angle between m and robot z                    predicted 45                         computed 45                         difference 1.8e-12 deg (tol 1e-09)  PASS
+  deflections                                    predicted [0.016, 0.064, 0.144]      computed [0.016, 0.064, 0.144]      difference 3.3e-12 mm  (tol 1e-09)  PASS
+  fitted k in k * depth^power                    predicted 0.001                      computed 0.001                      difference 7.4e-14     (tol 1e-09)  PASS
+  fitted power                                   predicted 2                          computed 2                          difference 4.4e-11     (tol 1e-09)  PASS
+
+Number of checks: 18
+Number of failed checks: 0  ->  ALL CHECKS PASSED
