@@ -34,6 +34,35 @@ NEEDLE_SPIN_PITCH_mm = 5.0                          # the needle turns 360 deg p
 DEFLECTION_COEFF_per_mm = 0.001                     # simulated bend: deflection = 0.001 * depth^2 (mm)
 CALIBRATION_DEPTHS_mm = np.array([4.0, 8.0, 12.0])  # insertion depths where M4 is observed
 
-RANDOM_SEED = 330                                  # for all random sampling in the tests
+# ---- Marker localization test data (Task 6) ---------------------------------------------------
+# Each case places the whole robot in the scanner, starting from F_rob = F_MRI, by rotations about
+# the scanner's fixed axes in the order listed (x first): p_MRI = R_last ... R_first p_rob.
+# NOTE - Cases 3 and 4 are numbered differently in the handout and in the data:
+#   handout Case 3 "Home Rotation X30 Z15" = data Case-4-rx30_rz15.csv = config Case 4
+#   handout Case 4 "Home Rotation X30 Y30" = data Case-3-rx30_ry30.csv = config Case 3
+# The config follows the CSV file names, because the peaks in each file match its file name's rotations.
+MARKER_DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Marker-Localization-Test-Data")
+MARKER_TEST_CASES = [
+    {"name": "Case 1: ideal home", "file": "Case-1-ideal_home.csv", "rotations_deg": []},
+    {"name": "Case 2: Rx30", "file": "Case-2-rx30.csv", "rotations_deg": [("x", 30.0)]},
+    {"name": "Case 3: Rx30 then Ry30", "file": "Case-3-rx30_ry30.csv", "rotations_deg": [("x", 30.0), ("y", 30.0)]},
+    {"name": "Case 4: Rx30 then Rz15", "file": "Case-4-rx30_rz15.csv", "rotations_deg": [("x", 30.0), ("z", 15.0)]},
+]
+
+
+def _true_markers_mri_mm(rotations_deg):
+    """M1, M2, M3 (3, 3) in F_MRI after the case's rotations about the scanner's fixed axes."""
+    from geometry import rotation_x, rotation_y, rotation_z, apply_transform
+    rotation = {"x": rotation_x, "y": rotation_y, "z": rotation_z}
+    F_mri_from_rob = np.eye(4)
+    for axis, angle_deg in rotations_deg:
+        F_mri_from_rob = rotation[axis](angle_deg) @ F_mri_from_rob     # a fixed-axis rotation acts from the left
+    return apply_transform(F_mri_from_rob, MARKERS_ROB_mm)
+
+
+for _case in MARKER_TEST_CASES:
+    _case["true_markers_mri_mm"] = _true_markers_mri_mm(_case["rotations_deg"])
+
+RANDOM_SEED = 330                                 # for all random sampling in the tests
 
 OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs")
