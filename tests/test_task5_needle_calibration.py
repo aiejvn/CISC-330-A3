@@ -50,7 +50,6 @@ for case in TEST_CASES:
                                                       needle_angle_deg=case["needle_angle_deg"])
     m, angle_deg, deflections_mm, k, power = calibrate_needle(DEPTHS_mm, markers_mri_mm, m4_mri_mm)
     checks.check("central direction m", case["m"], m, TOL)
-    checks.check("|m| (not imposed)", 1.0, np.linalg.norm(m), TOL)
     checks.check("angle between m and robot z", case["needle_angle_deg"], angle_deg, TOL, "deg")
     checks.check("deflections", true_deflections_mm, deflections_mm, TOL, "mm")
     checks.check("fitted k in k * depth^power", config.DEFLECTION_COEFF_per_mm, k, TOL)

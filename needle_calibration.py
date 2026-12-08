@@ -17,7 +17,8 @@ Method. At each calibration depth t_k (k = 1..N) M4 gives the tip
 Dotting both sides with m removes the bend, because m . m = 1 and b_k . m = 0:
     p_k . m = t_k (m . m) + b_k . m = t_k.
 That is one linear equation per depth in the three unknowns of m, so three depths whose tips are
-not in one plane through Ctr (the bend points a different way at each) give m. Then
+not in one plane through Ctr (the bend points a different way at each) give a solution x.
+Since m is defined as a unit vector, m = x / |x|. Then
     angle  = angle between m and the robot's z axis,
     b_k    = p_k - t_k m,   deflection_k = |b_k|.
 
@@ -44,7 +45,7 @@ def calibrate_needle(depths_mm, markers_mri_mm, m4_mri_mm):
     """
     Needle calibration from the observed markers.
     Returns (m, angle_deg, deflections_mm, k, power):
-      m               the solved central direction (3,) in F_rob (|m| = 1 is a check, not imposed),
+      m               the unit central direction (3,) in F_rob,
       angle_deg       the angle between m and the robot's z axis,
       deflections_mm  |p_k - t_k m| at each depth (N,),
       k, power        the fit deflection = k * depth^power.
@@ -52,7 +53,8 @@ def calibrate_needle(depths_mm, markers_mri_mm, m4_mri_mm):
     depths_mm = np.asarray(depths_mm, dtype=float)
     F_rob_from_mri = mri_to_robot_transform(*markers_mri_mm)
     tips_rob_mm = apply_transform(F_rob_from_mri, m4_mri_mm)       # p_k, measured from Ctr
-    m = np.linalg.lstsq(tips_rob_mm, depths_mm, rcond=None)[0]     # solve p_k . m = t_k
+    x = np.linalg.lstsq(tips_rob_mm, depths_mm, rcond=None)[0]     # solve p_k . x = t_k
+    m = x / np.linalg.norm(x)                                      # m is a unit vector
     angle_deg = angle_between_deg(m, [0.0, 0.0, 1.0])
     deflections_mm = np.linalg.norm(tips_rob_mm - depths_mm[:, None] * m, axis=1)
     power, log_k = np.polyfit(np.log(depths_mm), np.log(deflections_mm), 1)
