@@ -38,13 +38,13 @@ for idx, (label, t, th, d, tgt, m_pts) in enumerate(configs):
     ax.plot_surface(xs, ys, zs, color=style.PROSTATE_COLOR, alpha=0.25, linewidth=0)
     ax.scatter(*targets.T, color=style.LESION_COLOR, s=25, label="Lesions")
 
-    # Proben (z-axeln) och Ctr efter translation
+    
     ax.plot([0, 0], [0, 0], [-110, 90], "--", color=style.GUIDE_COLOR, linewidth=1.2)
     ctr = np.array([0.0, 0.0, t])
     tip = kinematics.forward_kinematics(t, th, d)
     ax.plot([ctr[0], tip[0]], [ctr[1], tip[1]], [ctr[2], tip[2]], color=style.ROBOT_COLOR, linewidth=2.2, label="Needle")
 
-    # Markörer M1, M2, M3
+    
     for m_i in range(3):
         ax.scatter(*m_pts[m_i], color=style.MARKER_COLORS[m_i], s=35)
 
