@@ -1,8 +1,8 @@
 """
 Task 5 test: needle calibration from simulated M4 observations (noise-free).
 
-Each case simulates the needle tip at depths 4, 8, 12 mm as p = t m + b, with a lateral bend of
-0.001 t^2 that turns 360 deg per 5 mm, and checks that calibrate_needle recovers the central
+Each case simulates the assignment's needle (tests/needle_simulation.py) at depths 4, 8, 12 mm:
+p = t m + b, with a lateral bend of 0.001 t^2 that turns 360 deg per 5 mm. It checks that calibrate_needle recovers the central
 angle, the deflections, and deflection = 0.001 depth^2. The cases are:
   1. the assignment: robot at home in the scanner (F_rob = F_MRI), 45 deg needle;
   2. a 30 deg needle, to show the method does not assume 45 deg;
@@ -17,7 +17,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from checks import CheckList
 import config
 from geometry import rotation_x
-from needle_calibration import simulate_observations, calibrate_needle
+from needle_calibration import calibrate_needle
+from needle_simulation import simulate_observations
 
 TOL = 1e-9
 DEPTHS_mm = config.CALIBRATION_DEPTHS_mm

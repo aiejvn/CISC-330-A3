@@ -12,7 +12,8 @@ import plot_style as style
 from plot_style import plt
 from geometry import apply_transform
 from registration import mri_to_robot_transform
-from needle_calibration import simulate_observations, simulate_tip_rob, calibrate_needle, lateral_axes
+from needle_calibration import calibrate_needle
+from tests.needle_simulation import simulate_observations, simulate_tip_rob, lateral_axes
 
 depths_mm = config.CALIBRATION_DEPTHS_mm
 markers_mri_mm, m4_mri_mm = simulate_observations(depths_mm)
