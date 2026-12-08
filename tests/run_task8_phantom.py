@@ -12,7 +12,7 @@ names = ["T1", "T2", "T3"]
 
 t_mm, theta_deg, d_mm = kinematics.inverse_kinematics(targets)
 tips = np.array([kinematics.forward_kinematics(t, th, d) for t, th, d in zip(t_mm, theta_deg, d_mm)])
-
+print("Max FK error (mm):", np.max(np.linalg.norm(tips - targets, axis=1)))
 moved_markers = []
 for i, name in enumerate(names):
     F_rod_from_ee = kinematics.end_effector_pose(t_mm[i], theta_deg[i])
