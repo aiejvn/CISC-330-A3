@@ -2,7 +2,7 @@ Task 6 test: marker localization from frequency-encoded projections
 ===================================================================
 
 Case 1: ideal home  (Case-1-ideal_home.csv)
-  bumps found: x [1.35358], y [-60.2556, -10.4273, -0.166667], z [-98.8554, -19.7917] mm; 2 starting triangles
+  peaks found: x [1.35358], y [-60.2556, -10.4273, -0.166667], z [-98.8554, -19.7917] mm; 2 starting triangles
   fitted brightness M1, M2, M3: [0.827771, 1.99063, 0.412514]
   M1 position                                    predicted [0, -60, -100]             computed [0.859766, -60.0446, -98.9268] difference 1.1e+00 mm  (tol 3e+00)  PASS  | distance 1.38 mm
   M2 position                                    predicted [0, 0, -100]               computed [1.56312, -0.048805, -98.813] difference 1.6e+00 mm  (tol 3e+00)  PASS  | distance 1.96 mm
@@ -14,7 +14,7 @@ Case 1: ideal home  (Case-1-ideal_home.csv)
   overlapping markers as predicted               PASS  | found M1+M2 on x, M1+M3 on x, M2+M3 on x, M1+M2 on z; predicted M1+M2 on x, M1+M3 on x, M2+M3 on x, M1+M2 on z
 
 Case 2: Rx30  (Case-2-rx30.csv)
-  bumps found: x [1.37261], y [-1.7963, 49.6081], z [-114.927, -86.0921, -22.0882] mm; 2 starting triangles
+  peaks found: x [1.37261], y [-1.7963, 49.6081], z [-114.927, -86.0921, -22.0882] mm; 2 starting triangles
   fitted brightness M1, M2, M3: [2.11444, 0.691944, 0.404318]
   M1 position                                    predicted [0, -1.96152, -116.603]    computed [1.15201, -2.28157, -115.032] difference 1.6e+00 mm  (tol 3e+00)  PASS  | distance 1.97 mm
   M2 position                                    predicted [0, 50, -86.6025]          computed [1.35496, 49.7686, -85.1864] difference 1.4e+00 mm  (tol 3e+00)  PASS  | distance 1.97 mm
@@ -26,7 +26,7 @@ Case 2: Rx30  (Case-2-rx30.csv)
   overlapping markers as predicted               PASS  | found M1+M2 on x, M1+M3 on x, M2+M3 on x, M1+M3 on y; predicted M1+M2 on x, M1+M3 on x, M2+M3 on x, M1+M3 on y
 
 Case 3: Rx30 then Ry30  (Case-3-rx30_ry30.csv)
-  bumps found: x [-56.9267, -41.8244, -12.1406], y [-1.38025, 49.7052], z [-99.3365, -74.2617, -18.9088] mm; 2 starting triangles
+  peaks found: x [-56.9267, -41.8244, -12.1406], y [-1.38025, 49.7052], z [-99.3365, -74.2617, -18.9088] mm; 2 starting triangles
   fitted brightness M1, M2, M3: [3.16318, 2.34447, 1.42778]
   M1 position                                    predicted [-58.3013, -1.96152, -100.981] computed [-57.1015, -2.27881, -99.6564] difference 1.3e+00 mm  (tol 3e+00)  PASS  | distance 1.81 mm
   M2 position                                    predicted [-43.3013, 50, -75]        computed [-41.6817, 49.75, -74.0589] difference 1.6e+00 mm  (tol 3e+00)  PASS  | distance 1.89 mm
@@ -38,7 +38,7 @@ Case 3: Rx30 then Ry30  (Case-3-rx30_ry30.csv)
   overlapping markers as predicted               PASS  | found M1+M3 on y; predicted M1+M3 on y
 
 Case 4: Rx30 then Rz15  (Case-4-rx30_rz15.csv)
-  bumps found: x [-12.2097, 1.76888], y [-1.72947, 48.3026], z [-114.934, -86.0714, -22.1] mm; 16 starting triangles
+  peaks found: x [-12.2097, 1.76888], y [-1.72947, 48.3026], z [-114.934, -86.0714, -22.1] mm; 16 starting triangles
   fitted brightness M1, M2, M3: [3.0097, 0.901231, 0.518939]
   M1 position                                    predicted [0.50768, -1.89469, -116.603] computed [1.97978, -2.15202, -115.016] difference 1.6e+00 mm  (tol 3e+00)  PASS  | distance 2.18 mm
   M2 position                                    predicted [-12.941, 48.2963, -86.6025] computed [-11.6999, 48.2156, -85.4193] difference 1.2e+00 mm  (tol 3e+00)  PASS  | distance 1.72 mm

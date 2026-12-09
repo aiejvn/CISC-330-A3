@@ -35,8 +35,8 @@ for case in config.MARKER_TEST_CASES:
     checks.write(f"{case['name']}  ({case['file']})")
     predicted = case["true_markers_mri_mm"]
     markers, info = localize_markers(os.path.join(config.MARKER_DATA_DIR, case["file"]))
-    checks.write(f"  bumps found: x {value_text(info['bumps'][0])}, y {value_text(info['bumps'][1])}, "
-                 f"z {value_text(info['bumps'][2])} mm; {info['n_candidates']} starting triangles")
+    checks.write(f"  peaks found: x {value_text(info['peaks'][0])}, y {value_text(info['peaks'][1])}, "
+                 f"z {value_text(info['peaks'][2])} mm; {info['n_candidates']} starting triangles")
     checks.write(f"  fitted brightness M1, M2, M3: {value_text(info['brightness'])}")
     for i, name in enumerate(config.MARKER_NAMES):
         checks.check(f"{name} position", predicted[i], markers[i], POSITION_TOL_mm, "mm",

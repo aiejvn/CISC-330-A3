@@ -42,7 +42,7 @@ CALIBRATION_DEPTHS_mm = np.array([4.0, 8.0, 12.0])  # insertion depths where M4 
 #   handout Case 4 "Home Rotation X30 Y30" = data Case-3-rx30_ry30.csv = config Case 3
 # The config follows the CSV file names, because the peaks in each file match its file name's rotations.
 MARKER_DIAMETER_mm = 5.0                            # Gd caplets; closer than this on an axis, their peaks merge
-PEAK_MIN_MAD = 6.0                                  # bump threshold, in MADs above the smoothed background
+PEAK_MIN_MAD = 6.0                                  # peak threshold, in MADs above the smoothed background
 TRIANGLE_TOL_mm = 3.0                               # rms distance error allowed for a starting triangle
 MARKER_DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Marker-Localization-Test-Data")
 MARKER_TEST_CASES = [

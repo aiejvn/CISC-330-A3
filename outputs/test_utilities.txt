@@ -18,7 +18,7 @@ frame_from_three_points: i = normalize(B - A), k = normalize(i x (C - A)), j = k
   turned points: origin O                        predicted [-0.333333, 0.333333, 0]   computed [-0.333333, 0.333333, 0]   difference 0.0e+00 mm  (tol 1e-12)  PASS
 
 invert_rigid: F^-1 F = I
-  invert_rigid(F) @ F, general rotation          difference 2.2e-16     (tol 1e-12)  PASS
+  invert_rigid(F) @ F, general rotation          difference 1.8e-15     (tol 1e-12)  PASS
       predicted [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
       computed  [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
   is_rigid of a rotation and translation         PASS

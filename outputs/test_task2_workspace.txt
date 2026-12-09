@@ -6,9 +6,9 @@ Case 1: the assignment's setup, R = 30 mm, alpha = 45 deg, center (0,-55,55)
   on paper: rotation: +- asin(30/55) = +- 33.056 deg.
   on paper: insertion: (55 - 30)/sin45 = 25 sqrt(2) = 35.355 to (55 + 30)/sin45 = 85 sqrt(2) = 120.208 mm.
   on paper: translation: t_c = 55 - 55/tan45 = 0, so 0 +- 30/sin45 = +- 42.426 mm (a range of 84.853 mm).
-  translation range                              predicted [-42.4264, 42.4264]        computed [-42.4264, 42.4264]        difference 7.1e-15 mm  (tol 1e-09)  PASS
+  translation range                              predicted [-42.4264, 42.4264]        computed [-42.4264, 42.4264]        difference 1.4e-14 mm  (tol 1e-09)  PASS
   rotation range                                 predicted [-33.0557, 33.0557]        computed [-33.0557, 33.0557]        difference 0.0e+00 deg (tol 1e-09)  PASS
-  insertion range                                predicted [35.3553, 120.208]         computed [35.3553, 120.208]         difference 0.0e+00 mm  (tol 1e-09)  PASS
+  insertion range                                predicted [35.3553, 120.208]         computed [35.3553, 120.208]         difference 1.4e-14 mm  (tol 1e-09)  PASS
   second method: inverse kinematics of 200,000 points on the sphere and 100,000 inside it
   sampled translation values all in the range    PASS  | sampled -42.426 to 42.426 mm
   sampled translation extremes vs range ends     predicted [-42.4264, 42.4264]        computed [-42.4261, 42.4263]        difference 3.0e-04 mm  (tol 5e-02)  PASS
@@ -22,9 +22,9 @@ Case 2: a smaller prostate, R = 20 mm, alpha = 45 deg, center (0,-45,45)
   on paper: rotation: +- asin(20/45) = +- 26.388 deg.
   on paper: insertion: 25 sqrt(2) = 35.355 to 65 sqrt(2) = 91.924 mm.
   on paper: translation: t_c = 45 - 45 = 0, so +- 20 sqrt(2) = +- 28.284 mm.
-  translation range                              predicted [-28.2843, 28.2843]        computed [-28.2843, 28.2843]        difference 7.1e-15 mm  (tol 1e-09)  PASS
+  translation range                              predicted [-28.2843, 28.2843]        computed [-28.2843, 28.2843]        difference 1.1e-14 mm  (tol 1e-09)  PASS
   rotation range                                 predicted [-26.3878, 26.3878]        computed [-26.3878, 26.3878]        difference 0.0e+00 deg (tol 1e-09)  PASS
-  insertion range                                predicted [35.3553, 91.9239]         computed [35.3553, 91.9239]         difference 0.0e+00 mm  (tol 1e-09)  PASS
+  insertion range                                predicted [35.3553, 91.9239]         computed [35.3553, 91.9239]         difference 1.4e-14 mm  (tol 1e-09)  PASS
   second method: inverse kinematics of 200,000 points on the sphere and 100,000 inside it
   sampled translation values all in the range    PASS  | sampled -28.284 to 28.284 mm
   sampled translation extremes vs range ends     predicted [-28.2843, 28.2843]        computed [-28.2839, 28.2842]        difference 4.0e-04 mm  (tol 5e-02)  PASS
@@ -55,18 +55,18 @@ Case 1: the six points where the ranges end (all on the prostate surface, 30 mm 
   on paper: rotation ends where the needle plane touches the sphere at z = 55, a distance sqrt(55^2 - 30^2) = 46.098
             from the axis: (+-46.098 * 30/55, -46.098^2/55, 55) = (+-25.144,-38.636,55), theta = +-33.056 deg.
   on paper: insertion ends at the nearest point (0,-25,55) and the farthest point (0,-85,55) from the axis.
-  translation min: range_end_points              predicted [0, -76.2132, 33.7868]     computed [0, -76.2132, 33.7868]     difference 1.4e-14 mm  (tol 1e-09)  PASS  | 30.000000 mm from the center
-  translation min: inverse kinematics there      predicted -42.4264                   computed -42.4264                   difference 1.4e-14 mm  (tol 1e-09)  PASS
+  translation min: range_end_points              predicted [0, -76.2132, 33.7868]     computed [0, -76.2132, 33.7868]     difference 7.1e-15 mm  (tol 1e-09)  PASS  | 30.000000 mm from the center
+  translation min: inverse kinematics there      predicted -42.4264                   computed -42.4264                   difference 0.0e+00 mm  (tol 1e-09)  PASS
   translation max: range_end_points              predicted [0, -33.7868, 76.2132]     computed [0, -33.7868, 76.2132]     difference 0.0e+00 mm  (tol 1e-09)  PASS  | 30.000000 mm from the center
-  translation max: inverse kinematics there      predicted 42.4264                    computed 42.4264                    difference 7.1e-15 mm  (tol 1e-09)  PASS
+  translation max: inverse kinematics there      predicted 42.4264                    computed 42.4264                    difference 0.0e+00 mm  (tol 1e-09)  PASS
   rotation min: range_end_points                 predicted [-25.1442, -38.6364, 55]   computed [-25.1442, -38.6364, 55]   difference 7.1e-15 mm  (tol 1e-09)  PASS  | 30.000000 mm from the center
   rotation min: inverse kinematics there         predicted -33.0557                   computed -33.0557                   difference 7.1e-15 deg (tol 1e-09)  PASS
   rotation max: range_end_points                 predicted [25.1442, -38.6364, 55]    computed [25.1442, -38.6364, 55]    difference 7.1e-15 mm  (tol 1e-09)  PASS  | 30.000000 mm from the center
   rotation max: inverse kinematics there         predicted 33.0557                    computed 33.0557                    difference 7.1e-15 deg (tol 1e-09)  PASS
   insertion min: range_end_points                predicted [0, -25, 55]               computed [0, -25, 55]               difference 7.1e-15 mm  (tol 1e-09)  PASS  | 30.000000 mm from the center
-  insertion min: inverse kinematics there        predicted 35.3553                    computed 35.3553                    difference 0.0e+00 mm  (tol 1e-09)  PASS
+  insertion min: inverse kinematics there        predicted 35.3553                    computed 35.3553                    difference 7.1e-15 mm  (tol 1e-09)  PASS
   insertion max: range_end_points                predicted [0, -85, 55]               computed [0, -85, 55]               difference 7.1e-15 mm  (tol 1e-09)  PASS  | 30.000000 mm from the center
-  insertion max: inverse kinematics there        predicted 120.208                    computed 120.208                    difference 0.0e+00 mm  (tol 1e-09)  PASS
+  insertion max: inverse kinematics there        predicted 120.208                    computed 120.208                    difference 1.4e-14 mm  (tol 1e-09)  PASS
 
 Summary: required range of each joint
   case     translation (mm)       rotation (deg)         insertion (mm)

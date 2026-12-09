@@ -2,18 +2,18 @@
 marker_localization.py - Task 6: localize M1, M2, M3 in F_MRI from frequency-encoded projections.
 
 The scanner gives one projection per gradient axis: 250 samples at 1 mm along x, y and z, each the
-signal of all three markers summed, read by one receive coil. A marker appears as a 4-5 mm bump at
-its coordinate on each axis. Projections lose which bump belongs to which marker, markers that share
-a coordinate merge into one bump, and the coil's nonuniform sensitivity makes identical markers
+signal of all three markers summed, read by one receive coil. A marker appears as a 4-5 mm peak at
+its coordinate on each axis. Projections lose which peak belongs to which marker, markers that share
+a coordinate merge into one peak, and the coil's nonuniform sensitivity makes identical markers
 differently bright.
 
 1. Peak detection. Each profile is smoothed over 5 mm (one marker), which flattens the one-sample
    noise spikes. Local maxima at least PEAK_MIN_MAD robust noise levels (MAD) above the median are
-   bumps; their centroids are starting coordinates.
-2. Starting triangles. Every way of taking an (x, y, z) bump triple for each of M1, M2, M3 is a
+   peaks; their centroids are starting coordinates.
+2. Starting triangles. Every way of taking an (x, y, z) peak triple for each of M1, M2, M3 is a
    candidate. Only candidates whose three distances match the rigid end effector (60.0, 80.6,
    94.3 mm) within TRIANGLE_TOL_mm rms are kept. Distances alone cannot choose among them: a mirror
-   copy of the triangle has the same distances, and merged bumps give several near-equal fits.
+   copy of the triangle has the same distances, and merged peaks give several near-equal fits.
 3. Rigid profile fit (Gauss-Newton). From each candidate, the robot pose is fitted to the raw
    profiles. The model of each axis is
        background_axis + sum_i a_i * sphere_profile(coordinate of M_i on that axis),
@@ -32,7 +32,7 @@ from geometry import invert_rigid, apply_transform
 from registration import mri_to_robot_transform
 
 SMOOTHING_mm = 5                                     # box filter width for peak detection
-CENTROID_HALF_WIDTH = 3                              # samples on each side used for a bump's centroid
+CENTROID_HALF_WIDTH = 3                              # samples on each side used for a peak's centroid
 GN_MAX_ITERATIONS = 50
 GN_RELATIVE_TOL = 1e-10                              # stop when the residual improves by less than this
 
@@ -43,15 +43,15 @@ def load_projections(csv_path):
     return data[:, 0], data[:, 1:4]
 
 
-def find_bumps(position_mm, signal):
-    """Centroids (mm) of the bumps in one profile at least PEAK_MIN_MAD above the smoothed background."""
+def detect_peaks(position_mm, signal):
+    """Centroids (mm) of the peaks in one profile at least PEAK_MIN_MAD above the smoothed background."""
     smooth = np.convolve(signal, np.ones(SMOOTHING_mm) / SMOOTHING_mm, "same")
     background = np.median(smooth)
     score = (smooth - background) / np.median(np.abs(smooth - background))
     maxima = [j for j in range(1, len(smooth) - 1)
               if smooth[j] > smooth[j - 1] and smooth[j] >= smooth[j + 1] and score[j] >= config.PEAK_MIN_MAD]
     kept = []
-    for j in sorted(maxima, key=lambda j: -score[j]):            # one maximum per bump: the strongest
+    for j in sorted(maxima, key=lambda j: -score[j]):            # one maximum per peak: the strongest
         if all(abs(j - k) >= SMOOTHING_mm for k in kept):
             kept.append(j)
     centroids = []
@@ -67,10 +67,10 @@ def marker_distances(P):
     return np.array([np.linalg.norm(P[0] - P[1]), np.linalg.norm(P[1] - P[2]), np.linalg.norm(P[0] - P[2])])
 
 
-def triangle_candidates(bumps_xyz):
-    """Marker sets (3, 3), rows M1, M2, M3, built from the bumps whose distances fit the end effector."""
+def triangle_candidates(peaks_xyz):
+    """Marker sets (3, 3), rows M1, M2, M3, built from the peaks whose distances fit the end effector."""
     design = marker_distances(config.MARKERS_ROB_mm)
-    points = list(itertools.product(*bumps_xyz))                 # every (x, y, z) a marker could have
+    points = list(itertools.product(*peaks_xyz))                 # every (x, y, z) a marker could have
     candidates = []
     for P in itertools.permutations(points, 3):
         P = np.array(P)
@@ -121,13 +121,14 @@ def fit_rigid_pose(start_markers_mri_mm, position_mm, profiles):
     Gauss-Newton fit of the end effector's pose to the profiles, from a starting marker set.
 
     The start gives a rigid pose F_MRI<-rob (Task 1). The pose is then refined by 6 parameters
-    q = (w, t): a rotation vector w about the markers' centroid c and a translation t, so the markers
-    are M_i(q) = R(w) (M_i0 - c) + c + t. Gauss-Newton minimizes S(q) = |r(q)|^2 for the residual
+    q = (w, v): a rotation vector w about the markers' centroid o and a translation v, so the markers
+    are M_i(q) = R(w) (M_i0 - o) + o + v. Gauss-Newton minimizes S(q) = |r(q)|^2 for the residual
     vector r (750 values):
       1. linearize: r(q + dq) ~ r(q) + J dq, with J = dr/dq (750 x 6) by finite differences;
       2. the linear model's least-squares step is dq = lstsq(J, -r), i.e. (J^T J) dq = -J^T r;
       3. take the step, halving it until S decreases, so the fit never gets worse;
-      4. repeat until S stops improving.
+      4. repeat until the relative improvement (S_old - S_new) / S_old is below GN_RELATIVE_TOL,
+         no step lowers S, or GN_MAX_ITERATIONS is reached.
     Returns (markers (3, 3), F_mri_from_rob (4, 4), brightness (3,), S).
     """
     F_start = invert_rigid(mri_to_robot_transform(*start_markers_mri_mm))
@@ -140,7 +141,7 @@ def fit_rigid_pose(start_markers_mri_mm, position_mm, profiles):
     def residuals(q):
         return profile_residuals(markers(q), position_mm, profiles)[0]
 
-    steps = np.array([1e-4] * 3 + [1e-3] * 3)                  # rad for w, mm for t
+    steps = np.array([1e-4] * 3 + [1e-3] * 3)                  # rad for w, mm for v
     q = np.zeros(6)
     r = residuals(q)
     for _ in range(GN_MAX_ITERATIONS):
@@ -157,10 +158,10 @@ def fit_rigid_pose(start_markers_mri_mm, position_mm, profiles):
         q, r = q + dq, r_new
         if improvement < GN_RELATIVE_TOL:
             break
-    w, t = q[:3], q[3:]
+    w, v = q[:3], q[3:]
     F_mri_from_rob = np.eye(4)
     F_mri_from_rob[:3, :3] = rotation_from_vector(w) @ F_start[:3, :3]
-    F_mri_from_rob[:3, 3] = rotation_from_vector(w) @ (F_start[:3, 3] - center) + center + t
+    F_mri_from_rob[:3, 3] = rotation_from_vector(w) @ (F_start[:3, 3] - center) + center + v
     brightness = profile_residuals(markers(q), position_mm, profiles)[1]
     return markers(q), F_mri_from_rob, brightness, r @ r
 
@@ -168,17 +169,17 @@ def fit_rigid_pose(start_markers_mri_mm, position_mm, profiles):
 def localize_markers(csv_path):
     """
     M1, M2, M3 (3, 3) in F_MRI from a projection file, and a dict with the fitted pose, brightnesses,
-    residual, the bumps found, and the number of starting triangles.
+    residual, the peaks found, and the number of starting triangles.
     """
     position_mm, profiles = load_projections(csv_path)
-    bumps_xyz = [find_bumps(position_mm, profiles[:, axis]) for axis in range(3)]
-    candidates = triangle_candidates(bumps_xyz)
+    peaks_xyz = [detect_peaks(position_mm, profiles[:, axis]) for axis in range(3)]
+    candidates = triangle_candidates(peaks_xyz)
     if not candidates:
-        raise ValueError("No bump triple matches the marker triangle.")
+        raise ValueError("No peak triple matches the marker triangle.")
     fits = [fit_rigid_pose(P, position_mm, profiles) for P in candidates]
     markers, F_mri_from_rob, brightness, rss = min(fits, key=lambda fit: fit[3])
     return markers, {"F_mri_from_rob": F_mri_from_rob, "brightness": brightness, "rss": rss,
-                     "bumps": bumps_xyz, "n_candidates": len(candidates)}
+                     "peaks": peaks_xyz, "n_candidates": len(candidates)}
 
 
 def overlapping_markers(markers_mri_mm):
